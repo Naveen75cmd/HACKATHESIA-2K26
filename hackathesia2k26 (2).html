@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HACKATHESIA 2K26 – Suguna College of Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c3aed;
+    --purple-light: #a855f7;
+    --purple-glow: #c084fc;
+    --blue: #1d4ed8;
+    --cyan: #06b6d4;
+    --dark: #05020f;
+    --dark2: #0d0820;
+    --dark3: #120a2e;
+    --text: #e2d9f3;
+    --muted: #9d8ec4;
+    --gold: #fbbf24;
+    --silver: #94a3b8;
+    --bronze: #cd7f32;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* === STARFIELD BG === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124,58,237,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(6,182,212,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 10% 90%, rgba(29,78,216,0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Animated grid */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridScroll 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gridScroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  /* === PARTICLES === */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  /* === LAYOUT === */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+  /* === HEADER / NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,2,15,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(124,58,237,0.2);
+  }
+
+  .nav-brand {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--purple-glow), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--purple-glow); }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .college-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    animation: fadeDown 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .dept-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 3rem;
+    animation: fadeDown 0.9s 0.1s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    position: relative;
+    animation: titleReveal 1.2s 0.2s ease forwards;
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .hero-title .line1 {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, var(--purple-glow) 40%, var(--cyan) 70%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 40px rgba(168,85,247,0.5));
+  }
+
+  .hero-year {
+    display: block;
+    font-size: clamp(1.5rem, 5vw, 3.5rem);
+    letter-spacing: 0.6em;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 0.5rem;
+    filter: drop-shadow(0 0 20px rgba(6,182,212,0.4));
+  }
+
+  .hero-subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+    letter-spacing: 0.4em;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    animation: fadeUp 1s 0.6s ease forwards;
+    opacity: 0;
+    text-transform: uppercase;
+  }
+
+  /* Glowing orb behind title */
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(124,58,237,0.3) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 3rem;
+    animation: fadeUp 1s 0.8s ease forwards;
+    opacity: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    border: 1px solid rgba(168,85,247,0.5);
+    color: #fff;
+    text-decoration: none;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cyan), var(--purple-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { box-shadow: 0 0 30px rgba(168,85,247,0.6); transform: translateY(-2px); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 1px solid rgba(168,85,247,0.4);
+    color: var(--purple-glow);
+    text-decoration: none;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    background: rgba(124,58,237,0.1);
+    border-color: var(--purple-glow);
+    box-shadow: 0 0 20px rgba(168,85,247,0.3);
+  }
+
+  /* === COUNTDOWN === */
+  .countdown-section {
+    padding: 2rem 0 4rem;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+
+  .countdown-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .countdown-item {
+    background: rgba(13,8,32,0.8);
+    border: 1px solid rgba(124,58,237,0.3);
+    padding: 1.5rem 2rem;
+    min-width: 100px;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    position: relative;
+  }
+
+  .countdown-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(124,58,237,0.05) 0%, transparent 100%);
+  }
+
+  .countdown-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, var(--purple-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+
+  .countdown-unit {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* === SECTIONS === */
+  section { padding: 5rem 0; position: relative; z-index: 1; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    background: linear-gradient(135deg, #fff, var(--purple-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.05em;
+  }
+
+  .section-line {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+    margin: 1.5rem auto 0;
+  }
+
+  /* === INFO CARDS === */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .info-card {
+    background: rgba(13,8,32,0.7);
+    border: 1px solid rgba(124,58,237,0.2);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 20px; height: 20px;
+    background: rgba(124,58,237,0.4);
+    clip-path: polygon(0 0, 100% 100%, 100% 0);
+  }
+
+  .info-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(168,85,247,0.5);
+    box-shadow: 0 10px 40px rgba(124,58,237,0.2);
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(168,85,247,0.5));
+  }
+
+  .card-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--purple-glow);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-text {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* === PRIZES === */
+  .prizes-section { padding: 5rem 0; }
+
+  .prizes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .prize-card {
+    background: rgba(13,8,32,0.8);
+    border: 1px solid rgba(124,58,237,0.2);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .prize-card.first {
+    border-color: rgba(251,191,36,0.4);
+    background: rgba(13,8,32,0.9);
+    transform: scale(1.05);
+  }
+
+  .prize-card.first:hover { transform: scale(1.07) translateY(-4px); box-shadow: 0 20px 60px rgba(251,191,36,0.2); }
+  .prize-card.second:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(148,163,184,0.15); }
+  .prize-card.third:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(205,127,50,0.15); }
+
+  .prize-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .prize-card.first .prize-glow { background: radial-gradient(ellipse at top, var(--gold), transparent 60%); }
+  .prize-card.second .prize-glow { background: radial-gradient(ellipse at top, var(--silver), transparent 60%); }
+  .prize-card.third .prize-glow { background: radial-gradient(ellipse at top, #cd7f32, transparent 60%); }
+
+  .prize-trophy { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+
+  .prize-place {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .prize-card.first .prize-place { color: var(--gold); }
+  .prize-card.second .prize-place { color: var(--silver); }
+  .prize-card.third .prize-place { color: #cd7f32; }
+
+  .prize-amount {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: #fff;
+    display: block;
+  }
+
+  .prize-symbol {
+    font-size: 0.7em;
+    vertical-align: super;
+    color: var(--muted);
+  }
+
+  .reg-fee-banner {
+    margin-top: 3rem;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(168,85,247,0.3);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .reg-fee-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .reg-fee-amount {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--purple-glow);
+  }
+
+  /* === DOMAINS === */
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .domain-card {
+    background: rgba(13,8,32,0.7);
+    border: 1px solid rgba(124,58,237,0.2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: all 0.3s;
+  }
+
+  .domain-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .domain-card:hover::after { transform: scaleX(1); }
+  .domain-card:hover {
+    border-color: rgba(168,85,247,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(124,58,237,0.2);
+  }
+
+  .domain-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+  .domain-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .domain-short {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+  }
+
+  /* === DETAILS === */
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .detail-block {
+    padding: 2rem;
+    background: rgba(13,8,32,0.5);
+    border-left: 3px solid var(--purple);
+    position: relative;
+  }
+
+  .detail-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -3px; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--purple), var(--cyan));
+    animation: linePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes linePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .detail-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .detail-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.5;
+  }
+
+  .detail-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* === DEPARTMENTS === */
+  .dept-pills {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .dept-pill {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 0.75rem 1.5rem;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(168,85,247,0.3);
+    color: var(--purple-glow);
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    transition: all 0.3s;
+  }
+
+  .dept-pill:hover {
+    background: rgba(124,58,237,0.25);
+    border-color: var(--purple-glow);
+    box-shadow: 0 0 20px rgba(168,85,247,0.3);
+  }
+
+  /* === TICKER / SCANNER LINE === */
+  .scanner {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation: scan 3s linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+  }
+
+  /* === FOOTER === */
+  footer {
+    position: relative; z-index: 1;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(124,58,237,0.2);
+    text-align: center;
+  }
+
+  .footer-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--purple-glow), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .footer-divider {
+    width: 200px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+    margin: 1.5rem auto;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: #4a3a6a;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeDown {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(-20px); }
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+  }
+  @keyframes titleReveal {
+    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: scale(0.95); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === CIRCUIT LINES DECO === */
+  .circuit-deco {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+
+  /* === MOBILE === */
+  @media (max-width: 768px) {
+    .prizes-grid { grid-template-columns: 1fr; }
+    .prize-card.first { transform: scale(1); }
+    .nav-links { display: none; }
+  }
+
+  /* Glitch text effect */
+  .glitch {
+    position: relative;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    background: linear-gradient(135deg, #fff 0%, var(--purple-glow) 40%, var(--cyan) 70%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    animation: glitch1 4s infinite;
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+  }
+
+  .glitch::after {
+    animation: glitch2 4s infinite;
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  }
+
+  @keyframes glitch1 {
+    0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+    91% { transform: translateX(-3px); opacity: 0.8; }
+    93% { transform: translateX(3px); opacity: 0.8; }
+    95% { transform: translateX(0); opacity: 0; }
+  }
+
+  @keyframes glitch2 {
+    0%, 85%, 100% { transform: translateX(0); opacity: 0; }
+    86% { transform: translateX(3px); opacity: 0.8; }
+    88% { transform: translateX(-3px); opacity: 0.8; }
+    90% { transform: translateX(0); opacity: 0; }
+  }
+
+  /* Live badge */
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: #22c55e;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s 0.05s ease forwards;
+    opacity: 0;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+
+  .live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">HACKATHESIA 2K26</div>
+  <ul class="nav-links">
+    <li><a href="#prizes">Prizes</a></li>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#register">Register</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="live-badge"><span class="live-dot"></span> REGISTRATIONS OPEN</div>
+  <div class="college-name">Suguna College of Engineering · Coimbatore</div>
+  <div class="dept-name">Dept. of AI & Data Science &amp; Information Technology</div>
+  <h1 class="hero-title">
+    <span class="line1 glitch" data-text="HACKATHESIA">HACKATHESIA</span>
+    <span class="hero-year">2K26</span>
+  </h1>
+  <p class="hero-subtitle">— An Internal College Hackathon —</p>
+  <div class="hero-cta">
+    <a href="#register" class="btn-primary"><span>Register Now</span></a>
+    <a href="#details" class="btn-outline">View Details</a>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="countdown-section container">
+  <p class="countdown-label">⟨ Event Starts In ⟩</p>
+  <div class="countdown-grid" id="countdown">
+    <div class="countdown-item"><span class="countdown-num" id="cd-d">00</span><span class="countdown-unit">Days</span></div>
+    <div class="countdown-item"><span class="countdown-num" id="cd-h">00</span><span class="countdown-unit">Hours</span></div>
+    <div class="countdown-item"><span class="countdown-num" id="cd-m">00</span><span class="countdown-unit">Minutes</span></div>
+    <div class="countdown-item"><span class="countdown-num" id="cd-s">00</span><span class="countdown-unit">Seconds</span></div>
+  </div>
+</div>
+
+<!-- PRIZES -->
+<section id="prizes" class="prizes-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">// Rewards</span>
+      <h2 class="section-title">PRIZE POOL</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="prizes-grid reveal">
+      <div class="prize-card second">
+        <div class="prize-glow"></div>
+        <span class="prize-trophy">🥈</span>
+        <span class="prize-place">2nd Place</span>
+        <span class="prize-amount"><span class="prize-symbol">₹</span>1500</span>
+      </div>
+      <div class="prize-card first">
+        <div class="prize-glow"></div>
+        <span class="prize-trophy">🏆</span>
+        <span class="prize-place">1st Place</span>
+        <span class="prize-amount"><span class="prize-symbol">₹</span>2500</span>
+      </div>
+      <div class="prize-card third">
+        <div class="prize-glow"></div>
+        <span class="prize-trophy">🥉</span>
+        <span class="prize-place">3rd Place</span>
+        <span class="prize-amount"><span class="prize-symbol">₹</span>1000</span>
+      </div>
+    </div>
+    <div class="reg-fee-banner reveal" style="margin-top:3rem">
+      <span class="reg-fee-label">Registration Fee</span>
+      <span class="reg-fee-amount">₹250 / Head</span>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section id="domains">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">// Challenge Tracks</span>
+      <h2 class="section-title">DOMAINS</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="domains-grid reveal">
+      <div class="domain-card">
+        <span class="domain-icon">🤖</span>
+        <div class="domain-name">AI & Machine Learning</div>
+        <div class="domain-short">AI &amp; ML</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">🌐</span>
+        <div class="domain-name">Full Stack Development</div>
+        <div class="domain-short">FS</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">📊</span>
+        <div class="domain-name">Data Science</div>
+        <div class="domain-short">DS</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">🔌</span>
+        <div class="domain-name">Internet of Things</div>
+        <div class="domain-short">IoT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section id="details">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">// Event Info</span>
+      <h2 class="section-title">DETAILS</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="details-grid reveal">
+      <div class="detail-block">
+        <span class="detail-label">Date &amp; Time</span>
+        <div class="detail-value">March 17–18, 2026</div>
+        <div class="detail-sub">10:00 AM – 10:00 AM · 24 Hours Straight</div>
+      </div>
+      <div class="detail-block">
+        <span class="detail-label">Venue</span>
+        <div class="detail-value">AI &amp; DS Lab</div>
+        <div class="detail-sub">IT Lab · Suguna College of Engineering<br>Nehru Nagar (W), Kalapatti Road, Coimbatore – 641 014</div>
+      </div>
+      <div class="detail-block">
+        <span class="detail-label">Duration</span>
+        <div class="detail-value">24 Hours</div>
+        <div class="detail-sub">Non-stop hacking — build, iterate, ship</div>
+      </div>
+      <div class="detail-block">
+        <span class="detail-label">Format</span>
+        <div class="detail-value">Internal Hackathon</div>
+        <div class="detail-sub">Open to all registered students of Suguna College of Engineering</div>
+      </div>
+    </div>
+
+    <!-- Departments -->
+    <div style="margin-top:4rem" class="reveal">
+      <div class="section-header">
+        <span class="section-tag">// Eligible Departments</span>
+        <h2 class="section-title" style="font-size:1.8rem">OPEN TO ALL</h2>
+      </div>
+      <div class="dept-pills">
+        <div class="dept-pill">AD · AI &amp; Data Science</div>
+        <div class="dept-pill">IT · Information Technology</div>
+        <div class="dept-pill">CSE · Computer Science</div>
+        <div class="dept-pill">ECE · Electronics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" style="padding:5rem 0 8rem">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <span class="section-tag">// Join the Hackathon</span>
+      <h2 class="section-title" style="margin-bottom:1rem">REGISTER NOW</h2>
+      <div class="section-line"></div>
+      <p style="margin-top:1.5rem;color:var(--muted);font-size:1.05rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7">
+        Scan the QR code on the official poster or contact the Department of AI & DS / IT to register your team.
+      </p>
+      <div style="margin-top:2.5rem;font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:0.2em;color:var(--cyan)">
+        ₹250 PER PARTICIPANT · LIMITED SEATS
+      </div>
+      <a href="#" class="btn-primary" style="display:inline-block;margin-top:2rem"><span>Scan QR to Register</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-title">HACKATHESIA 2K26</div>
+    <div class="footer-sub">Suguna College of Engineering · Coimbatore</div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">© 2026 · DEPT. OF AI &amp; DS AND IT · ALL RIGHTS RESERVED</div>
+  </div>
+</footer>
+
+<script>
+// === PARTICLE CANVAS ===
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initParticles() {
+  particles = [];
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.5 + 0.5,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.5 + 0.1
+    });
+  }
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(168,85,247,${p.alpha})`;
+    ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+  });
+  requestAnimationFrame(drawParticles);
+}
+
+resize(); initParticles(); drawParticles();
+window.addEventListener('resize', () => { resize(); initParticles(); });
+
+// === COUNTDOWN ===
+const target = new Date('2026-03-17T10:00:00').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-d').textContent = '00';
+    document.getElementById('cd-h').textContent = '00';
+    document.getElementById('cd-m').textContent = '00';
+    document.getElementById('cd-s').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// === SCROLL REVEAL ===
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
